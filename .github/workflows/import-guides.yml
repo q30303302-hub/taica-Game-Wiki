@@ -40,6 +40,7 @@ jobs:
           REVIEW_REPORT: ${{ runner.temp }}/guide-review.md
         run: |
           node scripts/review-guides.js
+          cat "$REVIEW_REPORT" >> "$GITHUB_STEP_SUMMARY"
           node scripts/guides.js sync
           node scripts/guides.js check
           git diff --check
@@ -55,9 +56,15 @@ jobs:
           fi
           hash=$(git diff -- data/articles.json js/data-fallback.js | sha256sum | cut -c1-16)
           branch="automation/guides-$hash"
+          open_pr=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open_pr" ]; then
+            gh api "repos/$GH_REPO/pulls/$open_pr" --method PATCH -F "body=@$REVIEW_REPORT" --silent
+            echo "已更新 PR #$open_pr 的審查報告。"
+            exit 0
+          fi
           count=$(gh pr list --head "$branch" --state all --json number --jq 'length')
           if [ "$count" != 0 ]; then
-            echo '此批內容已有 PR，請先檢查既有紀錄。'
+            echo '此批內容已有已結束的 PR，請檢查既有紀錄。'
             exit 0
           fi
           if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
