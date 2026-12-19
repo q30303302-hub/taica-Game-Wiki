@@ -96,3 +96,14 @@ GitHub Actions 會在推送及 Pull Request 時檢查格式、遊戲關聯、備
 將單篇草稿 JSON 放入 `drafts/`，或在 Actions 的「匯入攻略並建立草稿 PR」手動執行並貼上 JSON。工作流程每週六台灣時間約 18:00 檢查已合併至 `main` 的草稿檔，匯入後建立草稿 PR。請人工確認並合併，網站才會更新。需在儲存庫的 Settings → Actions → General 允許工作流程建立 Pull Request。
 
 ChatGPT 的獨立排程尚未與 GitHub 連接，產出的 JSON 需透過上述方式交接。工作流程不會自行產生攻略或合併 PR。
+
+### AI 內容審查
+
+匯入工作流程會使用 OpenAI Responses API 搜尋資料，檢查新增文章的事實、版本及來源。只有審查通過且每項判定附有文章所列、搜尋結果中可找到的來源時，才將文章標記為 `reviewed`。其他情況保留 `draft`，結果寫入 PR 說明。搜尋結果與 AI 判斷仍可能有誤。PR 合併由使用者操作。
+
+1. 在 GitHub 儲存庫開啟 **Settings → Secrets and variables → Actions → Secrets**。
+2. 新增 repository secret `OPENAI_API_KEY`，填入 OpenAI API 金鑰。請勿把金鑰寫入程式或提交到 Git。
+3. 如需指定模型，可在同一頁的 Variables 新增 `OPENAI_REVIEW_MODEL`。模型須支援 Responses API、網路搜尋與結構化輸出。預設為 `gpt-5.4`。
+4. 執行「匯入攻略並建立草稿 PR」，開啟 PR 查看 AI 審查報告。
+
+API 使用量可能產生費用，需另行設定 API 帳務。未設定金鑰或 API 失敗時，工作流程保留草稿並在 PR 說明記錄原因。

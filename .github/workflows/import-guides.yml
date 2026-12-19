@@ -33,10 +33,21 @@ jobs:
           git diff --check
       - name: 檢查來源連結
         run: node scripts/check-links.js
-      - name: 建立供人工確認的草稿 PR
+      - name: AI 查核新增文章
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_REVIEW_MODEL: ${{ vars.OPENAI_REVIEW_MODEL }}
+          REVIEW_REPORT: ${{ runner.temp }}/guide-review.md
+        run: |
+          node scripts/review-guides.js
+          node scripts/guides.js sync
+          node scripts/guides.js check
+          git diff --check
+      - name: 建立含審查報告的草稿 PR
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          REVIEW_REPORT: ${{ runner.temp }}/guide-review.md
         run: |
           if git diff --quiet -- data/articles.json js/data-fallback.js; then
             echo '沒有新的草稿需要匯入。'
@@ -59,4 +70,4 @@ jobs:
           git add data/articles.json js/data-fallback.js
           git commit -m '匯入待審攻略草稿'
           git push origin "$branch"
-          gh pr create --draft --base main --head "$branch" --title '匯入待審攻略草稿' --body '資料格式與來源連結已執行自動檢查。請人工核對內容、版本及來源，確認後再合併。'
+          gh pr create --draft --base main --head "$branch" --title '匯入攻略與 AI 審查報告' --body-file "$REVIEW_REPORT"

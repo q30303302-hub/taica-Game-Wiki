@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const {canPass, normalizeUrl} = require('./review-guides.js');
+const url = 'https://example.com/guide';
+const finding = {claim: '測試事實', result: 'supported', explanation: '測試', evidenceUrls: [url]};
+const review = {verdict: 'pass', findings: [finding]};
+assert.equal(normalizeUrl('http://example.com'), '');
+assert.equal(canPass(review, [url], [url]), true);
+assert.equal(canPass(review, [], [url]), false);
+assert.equal(canPass(review, [url], []), false);
+assert.equal(canPass({...review, verdict: 'needs_review'}, [url], [url]), false);
+assert.equal(canPass({...review, findings: []}, [url], [url]), false);
+assert.equal(canPass({...review, findings: [{...finding, result: 'unverified'}]}, [url], [url]), false);
+assert.equal(canPass({...review, findings: [{...finding, evidenceUrls: []}]}, [url], [url]), false);
+console.log('AI 審查通過條件測試完成。');
