@@ -278,6 +278,6 @@ AI 每次新增遊戲或攻略時，必須依序執行：
 
 - `scripts/guides.js` 提供 `check`、`sync`、`import`，分別檢查資料、同步備援及匯入 `drafts/` 中的草稿。
 - `scripts/check-links.js` 檢查來源連結可達性，無法連線的來源需人工確認。
-- `.github/workflows/` 負責資料檢查、AI 內容查核與建立草稿 PR。AI 查核須取得搜尋證據；未通過、未設定金鑰或 API 失敗時保留 draft。合併仍由使用者操作，不自動合併或改為 published。
+- `.github/workflows/` 負責資料檢查與建立草稿 PR。AI 內容查核目前暫停，新增文章維持 draft。日後啟用時須取得搜尋證據；未通過、未設定金鑰或 API 失敗時保留 draft。合併仍由使用者操作，不自動合併或改為 published。
 - 草稿可放在 `drafts/`，或透過 Actions 手動匯入單篇 JSON。獨立的 ChatGPT 排程需另外交接資料。
-- AI 查核使用 GitHub Actions 的 OPENAI_API_KEY secret。報告寫在 PR 說明，AI 判斷仍可能有誤。
+- 啟用 AI 查核時使用 GitHub Actions 的 OPENAI_API_KEY secret。報告寫在 PR 說明，AI 判斷仍可能有誤。

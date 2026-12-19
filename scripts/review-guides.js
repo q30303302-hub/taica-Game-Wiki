@@ -82,6 +82,10 @@ async function main() {
   const report = ['## AI 內容審查', '', 'AI 審查可能出錯。未通過或無法查核的文章維持草稿。', ''];
   for (const article of added) {
     report.push('### ' + clean(article.title), '');
+    if (process.env.AI_REVIEW_ENABLED !== 'true') {
+      report.push('AI 內容審查已暫停，文章維持 draft。', '');
+      continue;
+    }
     if (!process.env.OPENAI_API_KEY) {
       report.push('尚未設定 OPENAI_API_KEY，未執行 AI 審查。', '');
       continue;

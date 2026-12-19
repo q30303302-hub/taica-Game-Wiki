@@ -99,7 +99,9 @@ ChatGPT 的獨立排程尚未與 GitHub 連接，產出的 JSON 需透過上述�
 
 ### AI 內容審查
 
-匯入工作流程會使用 OpenAI Responses API 搜尋資料，檢查新增文章的事實、版本及來源。只有審查通過且每項判定附有文章所列、搜尋結果中可找到的來源時，才將文章標記為 `reviewed`。其他情況保留 `draft`，結果寫入 PR 說明。搜尋結果與 AI 判斷仍可能有誤。PR 合併由使用者操作。
+目前已暫停 AI 內容審查，匯入時不呼叫 OpenAI API。格式與來源連結檢查照常執行，新增文章維持 `draft`。PR 合併由使用者操作。
+
+日後恢復 AI 查核時，請在 `.github/workflows/import-guides.yml` 的「準備審查報告」步驟將 `AI_REVIEW_ENABLED` 改為字串 `'true'`，並在該步驟的 `env` 加回 `OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}`。模型可透過 `OPENAI_REVIEW_MODEL` 環境變數指定。啟用後，只有審查通過且每項判定附有文章所列、搜尋結果中可找到的來源時，才將文章標記為 `reviewed`。搜尋結果與 AI 判斷仍可能有誤。
 
 1. 在 GitHub 儲存庫開啟 **Settings → Secrets and variables → Actions → Secrets**。
 2. 新增 repository secret `OPENAI_API_KEY`，填入 OpenAI API 金鑰。請勿把金鑰寫入程式或提交到 Git。
