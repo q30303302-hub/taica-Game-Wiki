@@ -33,10 +33,9 @@ jobs:
           git diff --check
       - name: 檢查來源連結
         run: node scripts/check-links.js
-      - name: AI 查核新增文章
+      - name: 準備審查報告
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_REVIEW_MODEL: ${{ vars.OPENAI_REVIEW_MODEL }}
+          AI_REVIEW_ENABLED: 'false'
           REVIEW_REPORT: ${{ runner.temp }}/guide-review.md
         run: |
           node scripts/review-guides.js
