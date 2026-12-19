@@ -54,7 +54,8 @@ if (command === 'import') {
     if (draft.status !== 'draft') fail('待匯入文章必須為 draft');
     const existing = articles.find(a => a.id === draft.id);
     if (existing) {
-      if (JSON.stringify(existing) !== JSON.stringify(draft)) fail('文章 ID 已存在且內容不同：' + draft.id);
+      // 自動審查可能已將相同草稿標記為 reviewed。
+      if (JSON.stringify({...existing, status: 'draft'}) !== JSON.stringify(draft)) fail('文章 ID 已存在且內容不同：' + draft.id);
       continue;
     }
     articles.push(draft);

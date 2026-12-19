@@ -16,5 +16,7 @@ jobs:
         run: node scripts/guides.js check
       - name: 測試草稿匯入
         run: node scripts/test-guides.js
+      - name: 測試 AI 審查判定
+        run: node scripts/test-review-guides.js
       - name: 檢查來源連結
         run: node scripts/check-links.js

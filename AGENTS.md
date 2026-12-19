@@ -197,7 +197,7 @@ Game-Wiki/
 - `audience`：說明適合閱讀的玩家。
 - `version`：版本敏感的攻略應填寫已查證版本；無法確認時寫明「未確認」，不可猜測。
 - `checkedAt`：使用 `YYYY-MM-DD` 格式記錄最後查核日期。
-- `status`：使用 `draft`（草稿）、`reviewed`（已審核）或 `published`（已發布）。未經人工確認不得自行改成 `published`。
+- `status`：使用 `draft`（草稿）、`reviewed`（已審核）或 `published`（已發布）。自動 AI 查核通過可標記為 reviewed；未經人工確認不得自行改成 published。
 - `tags`：使用繁體中文標籤陣列。
 - `sections`：文章正文陣列。每節使用 `heading`、`paragraphs`、`steps`；沒有步驟時 `steps` 使用空陣列。
 - `sources`：列出實際查閱且可開啟的來源。不可編造網址、作者、公告或引用內容。
@@ -278,5 +278,6 @@ AI 每次新增遊戲或攻略時，必須依序執行：
 
 - `scripts/guides.js` 提供 `check`、`sync`、`import`，分別檢查資料、同步備援及匯入 `drafts/` 中的草稿。
 - `scripts/check-links.js` 檢查來源連結可達性，無法連線的來源需人工確認。
-- `.github/workflows/` 負責資料檢查與建立草稿 PR。人工核對內容後才合併；禁止自動合併或將草稿改為已發布。
+- `.github/workflows/` 負責資料檢查、AI 內容查核與建立草稿 PR。AI 查核須取得搜尋證據；未通過、未設定金鑰或 API 失敗時保留 draft。合併仍由使用者操作，不自動合併或改為 published。
 - 草稿可放在 `drafts/`，或透過 Actions 手動匯入單篇 JSON。獨立的 ChatGPT 排程需另外交接資料。
+- AI 查核使用 GitHub Actions 的 OPENAI_API_KEY secret。報告寫在 PR 說明，AI 判斷仍可能有誤。
