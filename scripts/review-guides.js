@@ -56,7 +56,12 @@ async function reviewArticle(article) {
       ]
     })
   });
-  if (!response.ok) throw new Error('API 回應 HTTP ' + response.status);
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    const code = body?.error?.code;
+    const safeCode = typeof code === 'string' && /^[a-zA-Z0-9_]{1,80}$/.test(code) ? '（' + code + '）' : '';
+    throw new Error('API 回應 HTTP ' + response.status + safeCode);
+  }
   const data = await response.json();
   if (data.status !== 'completed') throw new Error('API 回應未完成');
   const output = Array.isArray(data.output) ? data.output : [];
