@@ -86,3 +86,13 @@ python -m http.server 8000
 - 台灣 PC 線上遊戲口碑：網路溫度計 DailyView，分析期間 2026-10-05 至 2026-11-03，查核日期 2026-11-06。來源：[PC 線上遊戲口碑聲量排行](https://dailyview.tw/top100/topic/77)。
 - 全球 Steam 同時在線：SteamPeaks 於 2026-11-06 擷取的排行榜快照。來源：[SteamPeaks 排行榜](https://steampeaks.com/)。這是第三方統計資料，排名會持續變動。
 - 上述兩種榜單的統計方式不同，僅用來決定收錄候選遊戲，不代表兩者排名可以直接比較。
+
+## 攻略自動檢查與草稿 PR
+
+本機安裝 Node.js 後，可執行 `node scripts/guides.js check` 檢查資料，執行 `node scripts/guides.js sync` 同步備援。`node scripts/check-links.js` 檢查來源連結的可達性。
+
+GitHub Actions 會在推送及 Pull Request 時檢查格式、遊戲關聯、備援和來源連結。連線遭封鎖或逾時會列為需人工確認，404 或 410 會使檢查失敗。內容真實性與版本適用性仍須人工審核。
+
+將單篇草稿 JSON 放入 `drafts/`，或在 Actions 的「匯入攻略並建立草稿 PR」手動執行並貼上 JSON。工作流程每週六台灣時間約 18:00 檢查已合併至 `main` 的草稿檔，匯入後建立草稿 PR。請人工確認並合併，網站才會更新。需在儲存庫的 Settings → Actions → General 允許工作流程建立 Pull Request。
+
+ChatGPT 的獨立排程尚未與 GitHub 連接，產出的 JSON 需透過上述方式交接。工作流程不會自行產生攻略或合併 PR。
