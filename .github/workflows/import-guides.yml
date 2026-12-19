@@ -1,0 +1,62 @@
+name: 匯入攻略並建立草稿 PR
+on:
+  workflow_dispatch:
+    inputs:
+      guide_json:
+        description: '選填，符合 AGENTS.md 格式的單篇草稿 JSON'
+        required: false
+        type: string
+  schedule:
+    - cron: '0 10 * * 6'
+permissions:
+  contents: read
+concurrency:
+  group: import-guides
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: 匯入待審草稿並驗證
+        env:
+          GUIDE_JSON: ${{ inputs.guide_json }}
+        run: |
+          node scripts/guides.js import
+          node scripts/guides.js check
+          git diff --check
+      - name: 檢查來源連結
+        run: node scripts/check-links.js
+      - name: 建立供人工確認的草稿 PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if git diff --quiet -- data/articles.json js/data-fallback.js; then
+            echo '沒有新的草稿需要匯入。'
+            exit 0
+          fi
+          hash=$(git diff -- data/articles.json js/data-fallback.js | sha256sum | cut -c1-16)
+          branch="automation/guides-$hash"
+          count=$(gh pr list --head "$branch" --state all --json number --jq 'length')
+          if [ "$count" != 0 ]; then
+            echo '此批內容已有 PR，請先檢查既有紀錄。'
+            exit 0
+          fi
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo '分支已存在，請先檢查未完成的 PR。'
+            exit 1
+          fi
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/articles.json js/data-fallback.js
+          git commit -m '匯入待審攻略草稿'
+          git push origin "$branch"
+          gh pr create --draft --base main --head "$branch" --title '匯入待審攻略草稿' --body '資料格式與來源連結已執行自動檢查。請人工核對內容、版本及來源，確認後再合併。'

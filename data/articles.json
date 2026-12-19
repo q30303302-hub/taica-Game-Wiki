@@ -9,7 +9,12 @@
     "checkedAt": "2026-11-06",
     "status": "draft",
     "summary": "整理瑪爾基特的戰前準備、主要攻擊類型與新手應對方式，協助玩家熟悉戰鬥節奏。",
-    "tags": ["艾爾登法環", "新手攻略", "BOSS 攻略", "戰鬥技巧"],
+    "tags": [
+      "艾爾登法環",
+      "新手攻略",
+      "BOSS 攻略",
+      "戰鬥技巧"
+    ],
     "sections": [
       {
         "heading": "文章簡介",
@@ -21,7 +26,9 @@
       },
       {
         "heading": "戰鬥前的準備",
-        "paragraphs": ["挑戰前可以先探索周邊區域，熟悉目前使用的武器，並依照自己的玩法調整角色能力。準備方向如下："],
+        "paragraphs": [
+          "挑戰前可以先探索周邊區域，熟悉目前使用的武器，並依照自己的玩法調整角色能力。準備方向如下："
+        ],
         "bullets": [
           "提高生命值相關能力，增加承受失誤的空間。",
           "熟悉武器的攻擊距離、出手速度及收招時間。",
@@ -86,6 +93,208 @@
         "name": "Bandai Namco Entertainment 官方網站",
         "url": "https://www.bandainamcoent.com/",
         "type": "官方網站；公告與支援資訊入口"
+      }
+    ]
+  },
+  {
+    "id": "minecraft-first-night-survival",
+    "gameId": "minecraft",
+    "title": "《Minecraft》新手生存攻略：安全度過第一個夜晚",
+    "category": "新手教學",
+    "audience": "第一次遊玩生存模式的玩家",
+    "version": "Java Edition 與 Bedrock Edition 基本生存玩法；介面依平台而異",
+    "checkedAt": "2026-12-19",
+    "status": "draft",
+    "summary": "從收集木材、準備食物與照明，到搭建臨時避難所，整理第一天的生存流程。",
+    "tags": [
+      "Minecraft",
+      "新手攻略",
+      "生存模式",
+      "沙盒遊戲",
+      "資源收集",
+      "建造教學"
+    ],
+    "sections": [
+      {
+        "heading": "文章簡介",
+        "paragraphs": [
+          "生存模式的第一天適合先準備基本物資。天黑後部分敵對生物可能出現，提前搭好遮蔽物並準備照明，可以減少夜間探索的風險。"
+        ],
+        "steps": []
+      },
+      {
+        "heading": "事前準備",
+        "paragraphs": [
+          "先熟悉物品欄與合成介面。各平台的操作方式可能不同，可在遊戲設定中確認按鍵。"
+        ],
+        "steps": [
+          "留意出生點，必要時記下座標。",
+          "觀察附近樹木、食物與適合搭建避難所的地形。"
+        ]
+      },
+      {
+        "heading": "步驟一：收集木材",
+        "paragraphs": [
+          "從附近的樹取得原木，將原木轉成木材，再用四個木材製作工作台。工作台可提供較大的合成介面。"
+        ],
+        "steps": []
+      },
+      {
+        "heading": "步驟二：準備物資",
+        "paragraphs": [
+          "保留部分木材與方塊供建造使用，並留意附近可取得的食物。若有足夠羊毛與木材，可以製作床。"
+        ],
+        "steps": [
+          "準備食物並留出物品欄空間。",
+          "有需要時製作熔爐，用於烹煮食物。",
+          "床可在符合睡眠條件時使用，並設定重生位置。"
+        ]
+      },
+      {
+        "heading": "步驟三：準備照明",
+        "paragraphs": [
+          "煤炭與木棒可合成火把。若附近找不到煤礦，先完成避難所，等白天再探索。照明能降低部分敵對生物在附近生成的風險。"
+        ],
+        "steps": []
+      },
+      {
+        "heading": "步驟四：搭建臨時避難所",
+        "paragraphs": [
+          "可用泥土或其他方塊搭建小屋，也可在合適地形挖出封閉空間。"
+        ],
+        "steps": [
+          "封住容易讓生物進入的開口，保留可控制的入口。",
+          "在室內放置照明，將工作台與物資放在方便使用的位置。",
+          "有床時依遊戲提示休息，沒有床就留在安全空間等待天亮。"
+        ]
+      },
+      {
+        "heading": "實用技巧與注意事項",
+        "paragraphs": [],
+        "steps": [
+          "優先完成遮蔽物，避免為尋找特殊地形耗盡白天。",
+          "保留食物與建材，探索時記錄基地位置。",
+          "地下空間也需要照明，避免在未準備時深入洞穴。"
+        ]
+      },
+      {
+        "heading": "結語",
+        "paragraphs": [
+          "第一晚完成基本物資與避難所準備後，隔天再逐步擴建基地並探索周邊。"
+        ],
+        "steps": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Minecraft 官方｜如何度過第一個夜晚",
+        "url": "https://www.minecraft.net/en-us/article/how-survive-your-first-night-minecraft",
+        "type": "官方指南"
+      },
+      {
+        "name": "Minecraft 官方｜如何生存度過第一天",
+        "url": "https://www.minecraft.net/en-us/article/how-survive-your-first-day",
+        "type": "官方指南"
+      }
+    ]
+  },
+  {
+    "id": "lol-summoners-rift-vision-basics",
+    "gameId": "league-of-legends",
+    "title": "《英雄聯盟》新手攻略：召喚峽谷視野控制入門",
+    "category": "地圖與戰術",
+    "audience": "初學者及想改善地圖觀念的玩家",
+    "version": "召喚峽谷；Faelight 參考 26.1 版本更新說明，後續調整以遊戲內資訊為準",
+    "checkedAt": "2026-12-19",
+    "status": "draft",
+    "summary": "認識守衛、觀察小地圖與安排視野的基本方式，了解 Faelight 的用途及團隊配合。",
+    "tags": [
+      "英雄聯盟",
+      "League of Legends",
+      "MOBA",
+      "新手攻略",
+      "視野控制",
+      "Faelight"
+    ],
+    "sections": [
+      {
+        "heading": "文章簡介",
+        "paragraphs": [
+          "召喚峽谷中有戰爭迷霧，隊伍無法持續看見所有區域。合理安排視野並留意小地圖，有助於掌握場上資訊。"
+        ],
+        "steps": []
+      },
+      {
+        "heading": "認識地圖與視野工具",
+        "paragraphs": [
+          "河道、野區入口與重要地圖目標附近是常見的觀察區域。隱形守衛可提供區域視野，控制守衛與神諭透鏡則有不同的視野用途。道具規則可能隨更新調整。"
+        ],
+        "steps": []
+      },
+      {
+        "heading": "步驟一：先看小地圖",
+        "paragraphs": [
+          "觀察隊友與已出現的敵方英雄位置，判斷下一個團隊目標。資訊不足時，先與隊友溝通。"
+        ],
+        "steps": []
+      },
+      {
+        "heading": "步驟二：安排視野",
+        "paragraphs": [
+          "依兵線與隊伍行動方向選擇需要觀察的區域。草叢會遮蔽視線，放置位置需考慮是否能涵蓋草叢。"
+        ],
+        "steps": [
+          "先確認附近隊友與可見區域。",
+          "依團隊需求安排河道及入口的視野。",
+          "放置後持續觀察小地圖，適時提醒隊友。"
+        ]
+      },
+      {
+        "heading": "步驟三：理解 Faelight",
+        "paragraphs": [
+          "26.1 更新說明介紹了 Faelight。守衛放在指定位置時，可獲得額外視野效果。額外區域的形狀依位置而異，且有時間限制。請以當前版本的地圖提示為準。"
+        ],
+        "steps": []
+      },
+      {
+        "heading": "步驟四：配合團隊目標",
+        "paragraphs": [
+          "準備爭奪巨龍或巴龍等目標時，可先確認隊友是否到位，再協調周邊視野。若周圍資訊不足，避免單獨進入陌生區域。"
+        ],
+        "steps": []
+      },
+      {
+        "heading": "實用技巧與注意事項",
+        "paragraphs": [],
+        "steps": [
+          "各位置都可依情況協助提供視野。",
+          "避免把所有守衛集中在同一區域，依需求調整。",
+          "視野會隨兵線與遊戲進度改變，持續留意小地圖。"
+        ]
+      },
+      {
+        "heading": "結語",
+        "paragraphs": [
+          "視野控制的重點是讓隊伍取得有用資訊。先建立觀察小地圖與溝通的習慣，再依對戰情況調整。"
+        ],
+        "steps": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Riot Games｜26.1 版本更新說明",
+        "url": "https://www.leagueoflegends.com/en-us/news/game-updates/patch-26-1-notes/",
+        "type": "官方更新說明"
+      },
+      {
+        "name": "League of Legends Wiki｜守衛",
+        "url": "https://wiki.leagueoflegends.com/en-us/Ward",
+        "type": "社群 Wiki"
+      },
+      {
+        "name": "League of Legends Wiki｜草叢",
+        "url": "https://wiki.leagueoflegends.com/en-us/Brush",
+        "type": "社群 Wiki"
       }
     ]
   }

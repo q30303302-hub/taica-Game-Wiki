@@ -273,3 +273,10 @@ AI 每次新增遊戲或攻略時，必須依序執行：
 4. 尚未完成或需要人工查證的事項。
 
 不可聲稱已執行實際上沒有執行的測試、部署或 GitHub 上傳。
+
+## 13. 自動檢查與匯入
+
+- `scripts/guides.js` 提供 `check`、`sync`、`import`，分別檢查資料、同步備援及匯入 `drafts/` 中的草稿。
+- `scripts/check-links.js` 檢查來源連結可達性，無法連線的來源需人工確認。
+- `.github/workflows/` 負責資料檢查與建立草稿 PR。人工核對內容後才合併；禁止自動合併或將草稿改為已發布。
+- 草稿可放在 `drafts/`，或透過 Actions 手動匯入單篇 JSON。獨立的 ChatGPT 排程需另外交接資料。
